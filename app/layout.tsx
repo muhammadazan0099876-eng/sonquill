@@ -1,0 +1,8 @@
+import "./globals.css";import Link from "next/link";import type {Metadata} from "next";import {SITE} from "@/lib/site";
+export const metadata:Metadata={metadataBase:new URL(SITE.url),title:{default:"Sonquill: Free Online Audio, Voice and Subtitle Tools",template:"%s | Sonquill"}};
+const NAV=[["/#tools","Tools"],["/#how","How it works"],["/#faq","FAQ"],["/about/","About"]];
+const Brand=()=><Link href="/" className="flex items-center gap-2 font-head text-2xl font-bold"><img src="/logo.svg" alt="" width={36} height={36}/>sonquill</Link>;
+export default function Layout({children}:{children:React.ReactNode}){return <html lang="en"><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Instrument+Sans:wght@400;600&display=swap"/></head><body className="bg-white font-sans text-ink">
+<header className="mx-auto flex max-w-5xl items-center justify-between p-4"><Brand/><nav aria-label="Main" className="hidden gap-6 sm:flex">{NAV.map(([h,l])=><Link key={h} href={h}>{l}</Link>)}</nav><details className="relative sm:hidden"><summary className="p-2">Menu</summary><nav className="absolute right-0 z-10 w-44 rounded-xl border bg-white p-3">{NAV.map(([h,l])=><a key={h} href={h} className="block py-2">{l}</a>)}</nav></details></header>
+<main>{children}</main>
+<footer className="mt-16 bg-mist"><div className="mx-auto max-w-5xl space-y-4 p-6"><Brand/><p className="text-slate">Small, honest tools for sound and subtitles.</p><nav aria-label="Legal" className="flex flex-wrap gap-4">{["about","contact","privacy","terms","disclaimer","cookies"].map(p=><Link key={p} href={`/${p}/`} className="capitalize">{p}</Link>)}</nav></div></footer></body></html>}

@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@theme{--color-ink:#171A3D;--color-violet:#5B45E0;--color-coral:#FF6B4A;--color-mist:#F3F4FA;--color-slate:#565B77;--font-sans:"Instrument Sans",system-ui,sans-serif;--font-head:"Bricolage Grotesque",system-ui,sans-serif}
+h1,h2,h3{font-family:var(--font-head);letter-spacing:-.02em}
+h2{font-size:1.6rem;font-weight:700;margin:2.5rem 0 1rem}
+.btn{display:inline-block;min-height:44px;padding:.65rem 1.25rem;border-radius:10px;background:var(--color-violet);color:#fff;font-weight:600}
+.btn:disabled{opacity:.45}
+.field{width:100%;border:1px solid #c9cbe0;border-radius:10px;padding:.75rem;background:#fff}
